@@ -91,7 +91,7 @@ postinstall = "hk install --mise"
 
 # -- Enter: warn if any declared tool is missing, prompting `mise install`.
 [[hooks.enter]]
-script = """
+run = """
 missing=$(mise ls --missing --offline | awk '{print $1}' | tr '\n' ' ')
 
 if [ -n "$missing" ]; then
@@ -106,7 +106,7 @@ fi
 # the hooks dir on older Git, so we check both. The hooks-dir path is resolved
 # with `git rev-parse` so this works from any subdirectory and in worktrees.
 [[hooks.enter]]
-script = '''
+run = '''
 hook_path=$(git rev-parse --git-path hooks/pre-commit 2>/dev/null)
 
 if ! git config --get hook.hk-pre-commit.command >/dev/null 2>&1 \
