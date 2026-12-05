@@ -10,6 +10,20 @@ permissions:
   contents: read
 
 jobs:
+  homebrew-token:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Homebrew tap access
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN"
+          test "$(gh api repos/Necrom4/homebrew-tap --jq .permissions.push)" = "true"
+
   check:
     runs-on: ubuntu-latest
     steps:

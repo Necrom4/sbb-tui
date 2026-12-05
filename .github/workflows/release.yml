@@ -21,7 +21,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Verify Homebrew tap access
+      - name: Check Homebrew tap access
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
